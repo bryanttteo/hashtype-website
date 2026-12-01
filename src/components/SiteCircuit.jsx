@@ -189,7 +189,7 @@ export default function SiteCircuit() {
         if (now > nextPulse && layers[2].traces.length) {
           const tr = layers[2].traces[Math.floor(Math.random() * layers[2].traces.length)]
           pulses.push({ tr, start: now, dur: 1400 + Math.random() * 900 })
-          nextPulse = now + 2200 * (0.6 + Math.random() * 0.8)
+          nextPulse = now + 1600 * (0.6 + Math.random() * 0.8)
         }
         pulses = pulses.filter((p) => now - p.start < p.dur)
       }
