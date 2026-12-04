@@ -542,7 +542,7 @@ main,
 
 /* Hero logo motion (turned on with hero.markMotion in content/home.js).
    On load the mark scans in from top to bottom behind a mint line and flashes once;
-   after that a band of light crosses the logo every 5 seconds. */
+   after that it floats gently and a band of light crosses the logo every 5 seconds. */
 .hero-mark-body {
   position: relative;
   width: min(400px, 100%);
@@ -558,7 +558,12 @@ main,
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-mark.is-animated .hero-mark-body {
-    animation: mark-scan 1.8s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both;
+    animation:
+      mark-scan 1.8s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both,
+      mark-float 6s ease-in-out 2.8s infinite;
+  }
+  .hero-mark.is-animated::before {
+    animation: mark-float-glow 6s ease-in-out 2.8s infinite;
   }
   .hero-mark.is-animated .hero-mark-shine {
     display: block;
@@ -597,6 +602,34 @@ main,
   }
   to {
     clip-path: inset(0 0 0 0);
+  }
+}
+/* After the power-up the mark hovers gently; its glow drifts the other way. */
+@keyframes mark-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-7px);
+  }
+  75% {
+    transform: translateY(7px);
+  }
+}
+@keyframes mark-float-glow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(5px) scale(1.04);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-5px) scale(0.96);
+    opacity: 1;
   }
 }
 @keyframes mark-scanline {

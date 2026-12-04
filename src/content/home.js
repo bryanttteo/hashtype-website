@@ -7,8 +7,8 @@ export const home = {
       'HashType redesigns your operations around AI, IoT and vision AI to cut cost, time and risk. Practical, deployable solutions. Book a discovery call.',
   },
   hero: {
-    // Logo animation in the hero: true = scans in on load, then a light sweep every
-    // few seconds. Set to false to go back to the still logo.
+    // Logo animation in the hero: true = scans in on load, then floats gently with a
+    // light sweep every few seconds. Set to false to go back to the still logo.
     markMotion: true,
     eyebrow: 'AI-first automation · Singapore',
     heading: 'Run leaner, with work designed around AI.',
