@@ -21,8 +21,20 @@ export default function Home() {
               <TextLink to={hero.secondary.to}>{hero.secondary.label}</TextLink>
             </div>
           </div>
-          <div className="hero-mark" aria-hidden="true">
-            <img src={markLarge} alt="" width="440" height="423" />
+          <div
+            className={`hero-mark${hero.markMotion ? ' is-animated' : ''}`}
+            style={{ '--mark-image': `url(${markLarge})` }}
+            aria-hidden="true"
+          >
+            <div className="hero-mark-body">
+              <img src={markLarge} alt="" width="440" height="423" />
+              {hero.markMotion && (
+                <>
+                  <span className="hero-mark-shine" />
+                  <span className="hero-mark-scan" />
+                </>
+              )}
+            </div>
           </div>
         </div>
       </section>
